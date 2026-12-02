@@ -1,4 +1,5 @@
 import random
+import datetime
 
 rock = "rock"
 scissors = "scissors"
@@ -6,6 +7,22 @@ paper = "paper"
 r = "r"
 s = "s"
 p = "p"
+greeting = "unknown"
+x = datetime.datetime.now()
+
+hour_now = int(x.strftime("%H"))
+def greet_player():
+    global greeting
+    if hour_now < 12 and hour_now > 7:
+        greeting = "Good Morning"
+    elif hour_now > 12 and hour_now < 20:
+        greeting = "Good Evening"
+    elif hour_now == 12:
+        greeting = "Hello"
+    elif hour_now < 7:
+        greeting = "You're an early bird"
+    elif hour_now > 20:
+        greeting = "Yaaaawwwwnnnn, You should go to bed"
 
 def accept_valid_input():
     player_rps_choice = None
@@ -76,8 +93,9 @@ def accept_player_name():
             
 print("This is a game of Rock, Paper, Scissors")
 name = accept_player_name()
+greet_player()
 #should be greeting based on time ↓
-print(f"Hello, {name}! Let's play RPS.")
+print(f"{greeting}, {name}! Let's play RPS.")
 while True:    
     computer_choice = None
     player_rps_choice = None
@@ -89,7 +107,7 @@ while True:
     print("Would you like to play again? (y/n)")
     play_again = input()
     if play_again == "n":
-        print("Now computer is sad because he doesnt have a friend to play RPS with")
+        print("Now computer is sad because he doesnt have a friend to play RPS with \1F5B3")
         break
     elif play_again == "y":
         print("i think i will win. Let's find out!")
